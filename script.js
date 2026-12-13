@@ -51,7 +51,7 @@ const P = {
   cookieChoc: { img: "cookie2", name: "Cookie au chocolat", allergens: "gluten, soja, fruits à coque", from: "2,75 €", prices: U },
   muffinEpices: { img: "muffinepices", name: "Muffin aux épices", desc: "Sirop d'érable, spéculoos, cannelle et épices chaï.<br><br>Supplément 0,30€ : fourré à la pâte de spéculoos", allergens: "gluten, soja", from: "2,75 €", prices: U },
   muffinMyrtilles: { img: "muffin", name: "Muffin myrtilles", allergens: "gluten, soja", from: "2,75 €", prices: U },
-  fondant: { img: "fondant", name: "Fondant au chocolat", allergens: "soja, fruits à coque", from: "3,25 €", prices: [["À l'unité", "4 €"], ["6 parts", "22 €"], ["12 parts", "40 €"]] },
+  fondant: { img: "fondant", name: "Fondant au chocolat", allergens: "soja, fruits à coque", from: "3,25 €", prices: [["À l'unité", "3,75 €"], ["6 parts", "22 €"], ["12 parts", "40 €"]] },
   banana: { img: "banana", name: "Banana bread", desc: "8 parts.<br><br>Supplément 3€ : pépites de chocolat.", allergens: "gluten, soja", prices: "22 €" },
   crumble: { img: "crumble", name: "Cake pomme crumble", desc: "8 parts.", allergens: "gluten, soja", prices: "24 €" },
 
