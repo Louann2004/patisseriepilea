@@ -2,10 +2,9 @@ const IMG = {
   "nectarine": "images/tarte_fruit.jpg",
   "citron": "images/tarte_citron.jpg",
   "chocolat": "images/tarte_chocolat.jpg",
-  "amandine": "images/tarte_amandine.jpg",
   "banana": "images/banana_bread.jpg",
   "muffin": "images/muffin.jpg",
-  "muffinepices": "images/muffin_epices.jpg",
+  "muffinepices": "images/muffin_speculoos.jpg",
   "cookie2": "images/cookies.jpg",
   "crumble": "images/cake_crumble.jpg",
   "fondant": "images/fondant_chocolat.jpg",
@@ -52,7 +51,7 @@ const P = {
   buche: { img: "buche", name: "Bûche poire chocolat caramel", desc: "Génoise au chocolat, poires caramélisées, ganache au chocolat, caramel beurre salé à la vanille et billes de chocolat noir.", allergens: "gluten, soja", prices: [["8 personnes", "40 €"]] },
 
   cookieChoc: { img: "cookie2", name: "Cookie au chocolat", allergens: "gluten, soja, fruits à coque", from: "2,75 €", prices: U },
-  muffinEpices: { img: "muffinepices", name: "Muffin aux épices", desc: "Sirop d'érable, spéculoos, cannelle et épices chaï.<br><br>Supplément 0,30€ : fourré à la pâte de spéculoos", allergens: "gluten, soja", from: "2,75 €", prices: U },
+  muffinEpices: { img: "muffinepices", name: "Muffin au spéculoos", desc: "Sirop d'érable, spéculoos, cannelle et épices chaï.<br><br>Supplément 0,30€ : fourré à la pâte de spéculoos", allergens: "gluten, soja", from: "2,75 €", prices: U },
   muffinMyrtilles: { img: "muffin", name: "Muffin myrtilles", allergens: "gluten, soja", from: "2,75 €", prices: U },
   fondant: { img: "fondant", name: "Fondant au chocolat", allergens: "soja, fruits à coque", from: "3,25 €", prices: [["À l'unité", "3,75 €"], ["6 parts", "22 €"], ["12 parts", "40 €"]] },
   banana: { img: "banana", name: "Banana bread", desc: "8 parts.<br><br>Supplément 3€ : pépites de chocolat.", allergens: "gluten, soja", prices: "22 €" },
@@ -68,8 +67,7 @@ const P = {
   tartiner: { img: "tartiner", name: "Pâte à tartiner noisette", allergens: "soja, fruits à coque (noisette)", prices: [["Pot de 300g", "10 €"]] },
 
   tarteFruits: { img: "nectarine", name: "Tarte aux fruits de saison", desc: "Pâte sucrée croustillante, crème pâtissière à la vanille, fruits de saison et nappage neutre.", allergens: "gluten, soja", prices: pers("32 €", "38 €", "43 €") },
-  tarteChocolat: { img: "chocolat", name: "Tarte au chocolat", desc: "Pâte sucrée croustillante, ganache au chocolat noir.<br><br>Supplément possible : caramel beurre salé, poires ou bananes.", allergens: "gluten, soja", prices: pers("25 €", "30 €", "35 €") },
-  tarteAmandine: { img: "amandine", name: "Tarte amandine", desc: "Pâte sucrée croustillante, crème d'amande, fruits au choix (poire, abricot, pêche...).", allergens: "gluten, soja, fruits à coque", prices: pers("27 €", "31 €", "35 €") },
+  tarteChocolat: { img: "chocolat", name: "Tarte chocolat caramel", desc: "Pâte sucrée croustillante, fond de caramel beurre salé à la vanille, ganache au chocolat noir et points de caramel en décoration.<br><br>Supplément fruit possible (poires ou bananes).", allergens: "gluten, soja", prices: pers("28 €", "33 €", "38 €") },
   tarteCitron: { img: "citron", name: "Tarte menthe citron", desc: "Pâte sucrée croustillante, crème au citron jaune et à la menthe fraîche.", allergens: "gluten, soja", prices: pers("24 €", "29 €", "34 €") },
   pumpkin: { img: "tartelette", name: "Tarte potimarron et épices", desc: "Pâte sucrée croustillante, crème de potimarron et coco, épices de Noël et cannelle.", allergens: "gluten, soja", prices: pers("25 €", "30 €", "35 €") }
 };
@@ -80,11 +78,11 @@ const BY_ID = {};
 Object.values(P).forEach(p => { p.id = slug(p.name); BY_ID[p.id] = p; });
 
 // Contenu de chaque section de la carte (« Pour les fêtes » reprend des produits déjà listés ailleurs)
-const N = [P.buche, P.caramel, P.sables, P.pumpkin, P.tarteChocolat, P.tarteAmandine, P.tarteCitron];
+const N = [P.buche, P.caramel, P.sables, P.pumpkin, P.tarteChocolat, P.tarteCitron];
 const V = [P.cookieChoc, P.muffinEpices, P.muffinMyrtilles, P.fondant, P.banana, P.crumble, P.sables];
 const F = [P.clafoutis, P.cheesecake, P.tiramisu];
 const D = [P.caramel, P.tartiner];
-const T = [P.pumpkin, P.tarteChocolat, P.tarteAmandine, P.tarteCitron, P.tarteFruits];
+const T = [P.pumpkin, P.tarteChocolat, P.tarteCitron, P.tarteFruits];
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const num = s => parseFloat(String(s).replace(/[^\d,.]/g, "").replace(",", "."));
