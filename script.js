@@ -19,6 +19,15 @@ const IMG = {
   "tartiner": "images/pate_tartiner.jpg",
   "tartelette": "images/tartelette_pumpkin.jpg",
   "sables": "images/sables_noel.jpg",
+  "buche_2": "images/buche_2.jpg",
+  "buche_3": "images/buche_3.jpg",
+  "buche_4": "images/buche_4.jpg",
+  "caramel_2": "images/caramel_2.jpg",
+  "tarte_potimarron_2": "images/tarte_potimarron_2.jpg",
+  "tarte_chocolat_2": "images/tarte_chocolat_2.jpg",
+  "tarte_citron_2": "images/tarte_citron_2.jpg",
+  "cookies_3": "images/cookies_3.jpg",
+  "cookies_2": "images/cookies_2.jpg",
   "buche": "images/buche_poire_chocolat_caramel.jpg"
 };
 
@@ -34,7 +43,8 @@ const POS = {
 
 // ---------------------------------------------------------------------------
 // PRODUITS : chaque produit est défini une seule fois ici.
-//   img        : clé de l'image (voir IMG plus haut)
+//   img        : clé de l'image principale (voir IMG plus haut)
+//   photos     : (facultatif) autres photos, visibles en miniatures sur la fiche produit
 //   name       : nom du produit
 //   desc       : description (facultative, le HTML <br> est accepté)
 //   allergens  : liste des allergènes (sans « Allergènes : » ni point final)
@@ -48,9 +58,9 @@ const parts = (a, b) => [["4 parts", a], ["8 parts", b]];
 const pers = (a, b, c) => [["6 personnes", a], ["8 personnes", b], ["10 personnes", c]];
 
 const P = {
-  buche: { img: "buche", name: "Bûche poire chocolat caramel", desc: "Génoise au chocolat, poires caramélisées, ganache au chocolat, caramel beurre salé à la vanille et billes de chocolat noir.", allergens: "gluten, soja", prices: [["8 personnes", "40 €"]] },
+  buche: { img: "buche", photos: ["buche_2", "buche_3", "buche_4"], name: "Bûche poire chocolat caramel", desc: "Génoise au chocolat, poires caramélisées, ganache au chocolat, caramel beurre salé à la vanille et billes de chocolat noir.", allergens: "gluten, soja", prices: [["8 personnes", "40 €"]] },
 
-  cookieChoc: { img: "cookie2", name: "Cookie au chocolat", allergens: "gluten, soja, fruits à coque", from: "2,75 €", prices: U },
+  cookieChoc: { img: "cookie2", photos: ["cookies_3", "cookies_2"], name: "Cookie au chocolat", allergens: "gluten, soja, fruits à coque", from: "2,75 €", prices: U },
   muffinEpices: { img: "muffinepices", name: "Muffin au spéculoos", desc: "Sirop d'érable, spéculoos, cannelle et épices chaï.<br><br>Supplément 0,30€ : fourré à la pâte de spéculoos", allergens: "gluten, soja", from: "2,75 €", prices: U },
   muffinMyrtilles: { img: "muffin", name: "Muffin myrtilles", allergens: "gluten, soja", from: "2,75 €", prices: U },
   fondant: { img: "fondant", name: "Fondant au chocolat", allergens: "soja, fruits à coque", from: "3,25 €", prices: [["À l'unité", "3,75 €"], ["6 parts", "22 €"], ["12 parts", "40 €"]] },
@@ -63,13 +73,13 @@ const P = {
 
   sables: { img: "sables", name: "Sablés de Noël", desc: "Épices de Noël (cannelle, gingembre, clou de girofle) et zestes d'orange.", allergens: "gluten", prices: [["150g", "3,50 €"], ["300g", "6 €"]] },
 
-  caramel: { img: "caramel", name: "Caramel \"beurre\" salé à la vanille", allergens: "soja", prices: [["Pot de 300g", "8 €"]] },
+  caramel: { img: "caramel", photos: ["caramel_2"], name: "Caramel \"beurre\" salé à la vanille", allergens: "soja", prices: [["Pot de 300g", "8 €"]] },
   tartiner: { img: "tartiner", name: "Pâte à tartiner noisette", allergens: "soja, fruits à coque (noisette)", prices: [["Pot de 300g", "10 €"]] },
 
   tarteFruits: { img: "nectarine", name: "Tarte aux fruits de saison", desc: "Pâte sucrée croustillante, crème pâtissière à la vanille, fruits de saison et nappage neutre.", allergens: "gluten, soja", prices: pers("32 €", "38 €", "43 €") },
-  tarteChocolat: { img: "chocolat", name: "Tarte chocolat caramel", desc: "Pâte sucrée croustillante, fond de caramel beurre salé à la vanille, ganache au chocolat noir et points de caramel en décoration.<br><br>Supplément fruit possible (poires ou bananes).", allergens: "gluten, soja", prices: pers("28 €", "33 €", "38 €") },
-  tarteCitron: { img: "citron", name: "Tarte menthe citron", desc: "Pâte sucrée croustillante, crème au citron jaune et à la menthe fraîche.", allergens: "gluten, soja", prices: pers("24 €", "29 €", "34 €") },
-  pumpkin: { img: "tartelette", name: "Tarte potimarron et épices", desc: "Pâte sucrée croustillante, crème de potimarron et coco, épices de Noël et cannelle.", allergens: "gluten, soja", prices: pers("25 €", "30 €", "35 €") }
+  tarteChocolat: { img: "chocolat", photos: ["tarte_chocolat_2"], name: "Tarte chocolat caramel", desc: "Pâte sucrée croustillante, fond de caramel beurre salé à la vanille, ganache au chocolat noir et points de caramel en décoration.<br><br>Supplément fruit possible (poires ou bananes).", allergens: "gluten, soja", prices: pers("28 €", "33 €", "38 €") },
+  tarteCitron: { img: "citron", photos: ["tarte_citron_2"], name: "Tarte menthe citron", desc: "Pâte sucrée croustillante, crème au citron jaune et à la menthe fraîche.", allergens: "gluten, soja", prices: pers("24 €", "29 €", "34 €") },
+  pumpkin: { img: "tartelette", photos: ["tarte_potimarron_2"], name: "Tarte potimarron et épices", desc: "Pâte sucrée croustillante, crème de potimarron et coco, épices de Noël et cannelle.", allergens: "gluten, soja", prices: pers("25 €", "30 €", "35 €") }
 };
 
 // Identifiant dans l'adresse : produit-<nom sans accents ni espaces>
@@ -129,11 +139,19 @@ function renderProduct(p) {
   const prices = typeof p.prices === "string"
     ? `<p class="prod-price">${p.prices}</p>`
     : `<ul class="prices">${p.prices.map(x => `<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join("")}</ul>`;
+  // Photo principale puis photos supplémentaires : des miniatures s'affichent s'il y en a plusieurs
+  const shots = [p.img].concat(p.photos || []);
+  const thumbs = shots.length > 1
+    ? `<div class="thumbs">${shots.map((k, i) => `<button type="button" class="thumb" data-img="${k}" aria-label="Voir la photo ${i + 1}" aria-pressed="${i === 0}"><img src="${IMG[k]}" alt=""${imgPos(k)}></button>`).join("")}</div>`
+    : "";
   prodPage.innerHTML = `
     <div class="prod">
       <a class="back" href="#carte" aria-label="Retour à la carte">${ICON.back}</a>
       <div class="prod-grid">
-        <img class="prod-img" src="${IMG[p.img]}" alt="${esc(p.name)}"${imgPos(p.img)}>
+        <div class="prod-media">
+          <img class="prod-img" src="${IMG[p.img]}" alt="${esc(p.name)}"${imgPos(p.img)}>
+          ${thumbs}
+        </div>
         <div class="prod-info">
           <h1>${esc(p.name)}</h1>
           <ul class="tags">${tags.map(t => `<li>${ICON.check}${t}</li>`).join("")}</ul>
@@ -151,6 +169,16 @@ function renderProduct(p) {
       </div>
     </div>`;
 }
+
+// Clic sur une miniature : elle remplace la photo principale
+prodPage.addEventListener("click", e => {
+  const t = e.target.closest(".thumb");
+  if (!t) return;
+  const main = prodPage.querySelector(".prod-img");
+  main.src = IMG[t.dataset.img];
+  main.style.objectPosition = POS[t.dataset.img] || "";
+  prodPage.querySelectorAll(".thumb").forEach(b => b.setAttribute("aria-pressed", b === t));
+});
 
 // Navigation : on retient d'où l'on vient pour revenir au même endroit de la liste
 let carteY = 0;

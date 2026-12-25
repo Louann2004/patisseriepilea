@@ -1045,3 +1045,12 @@ display: none;
 max-width: 420px;
 }
 }
+
+/* Fiche produit : miniatures sous la photo principale */
+.prod-media { min-width: 0; }
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+.thumb { padding: 0; border: 2px solid transparent; background: none; cursor: pointer; opacity: .7; }
+.thumb img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.thumb:hover { opacity: 1; }
+.thumb[aria-pressed="true"] { border-color: var(--wine); opacity: 1; }
+.thumb:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; opacity: 1; }
