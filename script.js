@@ -19,7 +19,8 @@ const IMG = {
   "caramel": "images/caramel.jpg",
   "tartiner": "images/pate_tartiner.jpg",
   "tartelette": "images/tartelette_pumpkin.jpg",
-  "sables": "images/sables_noel.jpg"
+  "sables": "images/sables_noel.jpg",
+  "buche": "images/buche_poire_chocolat_caramel.jpg"
 };
 
 // Version des photos : à changer (ex. "20261201") chaque fois que tu remplaces une photo en gardant le même nom,
@@ -48,6 +49,8 @@ const parts = (a, b) => [["4 parts", a], ["8 parts", b]];
 const pers = (a, b, c) => [["6 personnes", a], ["8 personnes", b], ["10 personnes", c]];
 
 const P = {
+  buche: { img: "buche", name: "Bûche poire chocolat caramel", desc: "Génoise au chocolat, poires caramélisées, ganache au chocolat, caramel beurre salé à la vanille et billes de chocolat noir.", allergens: "gluten, soja", prices: [["8 personnes", "40 €"]] },
+
   cookieChoc: { img: "cookie2", name: "Cookie au chocolat", allergens: "gluten, soja, fruits à coque", from: "2,75 €", prices: U },
   muffinEpices: { img: "muffinepices", name: "Muffin aux épices", desc: "Sirop d'érable, spéculoos, cannelle et épices chaï.<br><br>Supplément 0,30€ : fourré à la pâte de spéculoos", allergens: "gluten, soja", from: "2,75 €", prices: U },
   muffinMyrtilles: { img: "muffin", name: "Muffin myrtilles", allergens: "gluten, soja", from: "2,75 €", prices: U },
@@ -77,7 +80,7 @@ const BY_ID = {};
 Object.values(P).forEach(p => { p.id = slug(p.name); BY_ID[p.id] = p; });
 
 // Contenu de chaque section de la carte (« Pour les fêtes » reprend des produits déjà listés ailleurs)
-const N = [P.caramel, P.sables, P.pumpkin, P.tarteChocolat, P.tarteAmandine, P.tarteCitron];
+const N = [P.buche, P.caramel, P.sables, P.pumpkin, P.tarteChocolat, P.tarteAmandine, P.tarteCitron];
 const V = [P.cookieChoc, P.muffinEpices, P.muffinMyrtilles, P.fondant, P.banana, P.crumble, P.sables];
 const F = [P.clafoutis, P.cheesecake, P.tiramisu];
 const D = [P.caramel, P.tartiner];
