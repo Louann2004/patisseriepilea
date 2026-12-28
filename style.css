@@ -1084,3 +1084,26 @@ background: linear-gradient(rgba(255,241,214,.76), rgba(255,241,214,.76)), url(i
 @media (max-width: 760px) {
 .ev-split > img { height: auto; }
 }
+
+/* Évènements, sur ordinateur : blocs carrés réduits et centrés */
+@media (min-width: 761px) {
+.ev-split {
+--s: max(340px, min(32vw, 60vh));
+grid-template-columns: repeat(2, var(--s));
+justify-content: center;
+}
+.ev-split > img { height: 100%; min-height: var(--s); aspect-ratio: auto; }
+.ev-split .txt { padding: 16px 24px; gap: 10px; }
+.ev-split .txt h2 { font-size: clamp(24px, 2.4vw, 34px); }
+.ev-split .txt p { font-size: 15px; line-height: 1.5; }
+}
+
+/* Contact : formulaire seul, centré et compact */
+.contact-grid {
+grid-template-columns: minmax(0, 400px);
+justify-content: center;
+}
+.contact-grid form input[type=text],
+.contact-grid form input[type=email],
+.contact-grid form input[type=tel] { padding: 5px 8px; }
+.contact-grid form textarea { padding: 8px; }
