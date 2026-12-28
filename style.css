@@ -4,7 +4,7 @@
 --wine: #75070F;
 --rose: #EFC6C6;
 --soft: #9B3A40;
---bar: 44px;
+--bar: 0px;
 --brique: #7f2727;
 color-scheme: light;
 box-sizing: border-box;
@@ -1066,10 +1066,11 @@ color: var(--wine);
 
 /* À propos : photo avec trois points */
 .about-hero { background: var(--bg); }
-.about-frame { position: relative; container-type: inline-size; width: min(860px, 115vh, 100%); margin: 0 auto; padding: 0; }
+.about-frame { position: relative; container-type: inline-size; width: min(88vw, 145vh, 100%); margin: 0 auto; padding: 0; }
 .about-frame > img { display: block; width: 100%; height: auto; border-radius: 16px; }
 .dot { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: 22px; height: 22px; margin: -11px; border-radius: 50%; background: var(--wine); border: 4px solid #fff; box-sizing: border-box; box-shadow: 0 0 0 6px rgba(255,255,255,.45); cursor: pointer; z-index: 2; }
 .dot::after { content: ""; position: absolute; inset: -16px; }
+.dot::before { content: attr(aria-label); position: absolute; top: 24px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 3px 9px; border-radius: 999px; background: var(--cream); color: var(--wine); font: 600 13px/1.4 Inter, sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .spot .card { display: none; position: absolute; z-index: 6; }
 .s1 .card { right: 61%; top: 2%; width: 400px; }
 .s2 .card { left: 67%; top: 2%; width: 400px; }
@@ -1087,8 +1088,8 @@ color: var(--wine);
 .about-hero { padding: 32px 0; }
 }
 @media (max-width: 1199px) {
+.about-frame { width: 100%; }
 .dot { left: calc(var(--x) * 1cqw); top: calc(var(--y) * .655cqw); width: 26px; height: 26px; margin: -13px; }
-.dot::before { content: attr(aria-label); position: absolute; top: 24px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 3px 9px; border-radius: 999px; background: var(--cream); color: var(--wine); font: 600 12px/1.4 Inter, sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .dot:focus { background: var(--cream); border-color: var(--wine); }
 .about-frame > img { border-radius: 0; }
 .spot.s1 { --x: 22 !important; --y: 18 !important; }
