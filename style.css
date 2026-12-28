@@ -1071,32 +1071,10 @@ background: linear-gradient(rgba(255,241,214,.76), rgba(255,241,214,.76)), url(i
 .ev-band { text-align: center; padding: 22px 16px; }
 .ev-band p { margin: 0; font-size: 17px; }
 .ev-band b { font-size: 20px; }
-.ev-split > * { min-width: 0; min-height: 0; }
-.ev-split > img { height: 100%; aspect-ratio: 1; }
-.ev-split .btn { align-self: center; margin-top: 10px; }
 .ev-more { padding: 48px 20px 52px; }
 .ev-more h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; }
 .ev-more p { max-width: 40em; margin: 14px auto 24px; }
 .ev-more .btn { background: var(--bg); color: var(--wine); }
-@media (min-width: 761px) {
-.ev-reverse > img { order: 2; }
-}
-@media (max-width: 760px) {
-.ev-split > img { height: auto; }
-}
-
-/* Évènements, sur ordinateur : blocs carrés réduits et centrés */
-@media (min-width: 761px) {
-.ev-split {
---s: max(340px, min(32vw, 60vh));
-grid-template-columns: repeat(2, var(--s));
-justify-content: center;
-}
-.ev-split > img { height: 100%; min-height: var(--s); aspect-ratio: auto; }
-.ev-split .txt { padding: 16px 24px; gap: 10px; }
-.ev-split .txt h2 { font-size: clamp(24px, 2.4vw, 34px); }
-.ev-split .txt p { font-size: 15px; line-height: 1.5; }
-}
 
 /* Contact : formulaire seul, centré et compact */
 .contact-grid {
@@ -1107,3 +1085,30 @@ justify-content: center;
 .contact-grid form input[type=email],
 .contact-grid form input[type=tel] { padding: 5px 8px; }
 .contact-grid form textarea { padding: 8px; }
+
+/* Évènements : deux blocs aux couleurs opposées */
+.ev-split {
+--s: min(42vw, 72vh);
+grid-template-columns: var(--s) minmax(0, 1fr);
+align-items: center;
+gap: 5vw;
+padding: 48px 5vw;
+background: var(--cream);
+color: var(--wine);
+}
+.ev-split > * { min-width: 0; min-height: 0; }
+.ev-split > img { width: 100%; height: auto; aspect-ratio: 1; }
+.ev-split .txt { align-items: flex-start; text-align: left; padding: 0; gap: 16px; }
+.ev-split .txt h2 { font-size: clamp(28px, 3.2vw, 52px); line-height: 1.15; }
+.ev-split .btn { margin-top: 14px; padding: 15px 32px; font-size: 17px; }
+.ev-reverse { grid-template-columns: minmax(0, 1fr) var(--s); background: var(--wine); color: #fff; }
+.ev-reverse .btn { background: var(--cream); color: var(--wine); }
+.ev-band.ev-more { background: var(--cream); color: var(--wine); }
+.ev-band.ev-more .btn { background: var(--wine); color: #fff; }
+@media (min-width: 761px) {
+.ev-reverse > img { order: 2; }
+}
+@media (max-width: 760px) {
+.ev-split { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 20px 36px; }
+}
+.ev-split .txt p { font-size: clamp(16px, 1.15vw, 21px); }
