@@ -1092,9 +1092,6 @@ color: var(--wine);
 .dot { left: calc(var(--x) * 1cqw); top: calc(var(--y) * .655cqw); width: 26px; height: 26px; margin: -13px; }
 .dot:focus { background: var(--cream); border-color: var(--wine); }
 .about-frame > img { border-radius: 0; }
-.spot.s1 { --x: 22 !important; --y: 18 !important; }
-.spot.s2 { --x: 83 !important; --y: 28 !important; }
-.spot.s3 { --x: 83 !important; --y: 72 !important; }
 .spot .card { position: static; width: auto; padding: 14px 16px 0; }
 .card p { font-size: 16px; }
 .about-hint { display: block; text-align: center; margin: 0; padding: 12px 16px; font-size: 14px; color: var(--wine); }
@@ -1122,3 +1119,14 @@ main > section:not(#accueil):not(#carte):not(#evenements):not(#apropos):not(#con
 .contact-intro { padding-inline: calc(var(--gut) + 16px); }
 .contact-grid { padding-inline: calc(var(--gut) + 48px); }
 }
+
+/* Accueil : titre sur une seule ligne */
+.hero h1 { white-space: nowrap; font-size: clamp(22px, 6.6vw, 72px); }
+@media (min-width: 1024px) { .hero h1 { font-size: clamp(38px, 5.4vw, 72px); } }
+/* À la carte : 3 produits par ligne (tablette et ordinateur) */
+@media (min-width: 761px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* À propos : photo à angles droits */
+.about-frame > img { border-radius: 0; }
+/* Copyright : tout à gauche, hors marges */
+@media (min-width: 1024px) { footer > .copy { margin-left: calc((min(1200px, 86vw) - 100vw) / 2); } }
+@media (min-width: 1024px) { #carte .menu { max-width: none; } }
