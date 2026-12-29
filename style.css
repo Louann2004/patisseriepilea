@@ -1100,8 +1100,8 @@ color: var(--wine);
 /* Ordinateur : les couleurs vont jusqu'aux bords, seul le contenu est en retrait */
 @media (min-width: 1024px) {
 :root { --gut: calc((100% - min(1200px, 86vw)) / 2); }
-header { padding-inline: calc(var(--gut) + 37px); }
-footer { padding-inline: calc(var(--gut) + 22px); }
+header { padding-inline: 3vw 5vw; }
+footer { padding-inline: 2.2vw 4.4vw; }
 main > section:not(#accueil):not(#carte):not(#evenements):not(#apropos):not(#contact) { padding-inline: var(--gut); }
 .hero { min-height: max(calc(100vh - 130px), 46vw); padding: 56px calc(var(--gut) + 70px); }
 .hero h1 { font-size: clamp(38px, 5.4vw, 72px); }
@@ -1110,7 +1110,7 @@ main > section:not(#accueil):not(#carte):not(#evenements):not(#apropos):not(#con
 .ev-hero h1 { font-size: clamp(34px, 4.2vw, 56px); }
 .ev-band { padding-inline: calc(var(--gut) + 20px); }
 .ev-split { --s: min(460px, 36vw, 72vh); gap: 48px; padding: 44px calc(var(--gut) + 48px); }
-.about-hero { padding: 24px var(--gut); }
+.about-hero { padding: 0; }
 .about-frame { width: 100%; }
 .s1 .card { left: 1%; right: auto; width: 38%; }
 .s2 .card { left: auto; right: 1%; width: 36%; }
@@ -1128,5 +1128,16 @@ main > section:not(#accueil):not(#carte):not(#evenements):not(#apropos):not(#con
 /* À propos : photo à angles droits */
 .about-frame > img { border-radius: 0; }
 /* Copyright : tout à gauche, hors marges */
-@media (min-width: 1024px) { footer > .copy { margin-left: calc((min(1200px, 86vw) - 100vw) / 2); } }
+@media (min-width: 1024px) { footer > .copy { margin-left: calc(8px - 2.2vw); } }
 @media (min-width: 1024px) { #carte .menu { max-width: none; } }
+
+/* Bas de page : carte de livraison */
+.fmap { text-align: center; }
+.fmap img { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; }
+.fmap small { display: block; margin-top: 4px; font-size: 11px; }
+@media (min-width: 1100px) { footer { grid-template-columns: 1.3fr 1fr 1fr .8fr 1.1fr auto; } }
+@media (min-width: 761px) and (max-width: 1099px) {
+footer { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; }
+footer > div:nth-child(n), footer > .fbtn { grid-column: auto; grid-row: auto; align-self: start; }
+footer > .copy { grid-column: 1 / -1; order: 1; margin-top: 0; }
+}
