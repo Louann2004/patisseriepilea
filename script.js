@@ -73,8 +73,7 @@ const P = {
 
   sables: { img: "sables", name: "Sablés de Noël", desc: "Épices de Noël (cannelle, gingembre, clou de girofle) et zestes d'orange.", allergens: "gluten", prices: [["150g", "3,50 €"], ["300g", "6 €"]] },
 
-  caramel: { img: "caramel", photos: ["caramel_2"], name: "Caramel \"beurre\" salé à la vanille", allergens: "soja", prices: [["Pot de 300g", "8 €"]] },
-  tartiner: { img: "tartiner", name: "Pâte à tartiner noisette", allergens: "soja, fruits à coque (noisette)", prices: [["Pot de 300g", "10 €"]] },
+  caramel: { img: "caramel", photos: ["caramel_2"], name: "Caramel beurre salé à la vanille", allergens: "soja", prices: [["Pot de 300g", "8 €"]] },
 
   tarteFruits: { img: "nectarine", name: "Tarte aux fruits de saison", desc: "Pâte sucrée croustillante, crème pâtissière à la vanille, fruits de saison et nappage neutre.", allergens: "gluten, soja", prices: pers("32 €", "38 €", "43 €") },
   tarteChocolat: { img: "chocolat", photos: ["tarte_chocolat_2"], name: "Tarte chocolat caramel", desc: "Pâte sucrée croustillante, fond de caramel beurre salé à la vanille, ganache au chocolat noir et points de caramel en décoration.<br><br>Supplément fruit possible (poires ou bananes).", allergens: "gluten, soja", prices: pers("28 €", "33 €", "38 €") },
@@ -89,9 +88,9 @@ Object.values(P).forEach(p => { p.id = slug(p.name); BY_ID[p.id] = p; });
 
 // Contenu de chaque section de la carte (« Pour les fêtes » reprend des produits déjà listés ailleurs)
 const N = [P.buche, P.caramel, P.sables, P.pumpkin, P.tarteChocolat, P.tarteCitron];
-const V = [P.cookieChoc, P.muffinEpices, P.muffinMyrtilles, P.fondant, P.banana, P.crumble, P.sables];
+const V = [P.cookieChoc, P.muffinEpices, P.muffinMyrtilles, P.fondant, P.banana, P.crumble];
 const F = [P.clafoutis, P.cheesecake, P.tiramisu];
-const D = [P.caramel, P.tartiner];
+const D = [P.caramel, P.sables];
 const T = [P.pumpkin, P.tarteChocolat, P.tarteCitron, P.tarteFruits];
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
